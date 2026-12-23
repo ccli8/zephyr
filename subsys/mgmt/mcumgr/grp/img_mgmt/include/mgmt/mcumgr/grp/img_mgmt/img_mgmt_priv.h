@@ -14,6 +14,10 @@
 #include <zephyr/mgmt/mcumgr/smp/smp.h>
 #include <zephyr/mgmt/mcumgr/grp/img_mgmt/img_mgmt.h>
 
+#if defined(CONFIG_MCUMGR_GRP_IMG_PSA_FIRMWARE_UPDATE)
+#include <psa/update.h>
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -217,6 +221,21 @@ int img_mgmt_find_by_ver(struct image_version *find, uint8_t *hash);
 int img_mgmt_state_read(struct smp_streamer *ctxt);
 int img_mgmt_state_write(struct smp_streamer *njb);
 int img_mgmt_flash_area_id(int slot);
+
+#if defined(CONFIG_MCUMGR_GRP_IMG_PSA_FIRMWARE_UPDATE)
+/**
+ * @brief Map an image index to a PSA Firmware Update component ID.
+ *
+ * The default weak implementation casts the image index to a component ID.
+ * Platforms may override it to provide their own mapping, such as
+ * FWU_COMPONENT_ID_FULL for a single image or FWU_COMPONENT_ID_SECURE and
+ * FWU_COMPONENT_ID_NONSECURE for separate secure and non-secure images.
+ *
+ * @param image Image index to map.
+ * @return Corresponding PSA Firmware Update component ID.
+ */
+psa_fwu_component_t img_mgmt_image_to_fwu_component(int image);
+#endif /* defined(CONFIG_MCUMGR_GRP_IMG_PSA_FIRMWARE_UPDATE) */
 
 #ifdef __cplusplus
 }
