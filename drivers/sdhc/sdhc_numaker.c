@@ -19,10 +19,6 @@
 #include <soc.h>
 #include "sdhc_common.h"
 
-#if defined(CONFIG_SOC_SERIES_M55M1X)
-#include <zephyr/dt-bindings/clock/numaker_m55m1x_clock.h>
-#endif
-
 LOG_MODULE_REGISTER(sdhc_numaker, CONFIG_SDHC_LOG_LEVEL);
 
 #define NUMAKER_SDHC_RESET_TIMEOUT_US     (10 * 1000)
