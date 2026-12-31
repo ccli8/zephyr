@@ -384,6 +384,9 @@ static int numaker_sdhc_card_busy(const struct device *dev)
 	if (!WAIT_FOR((base->CTL & SDH_CTL_CLK8OEN_Msk) == 0, NUMAKER_SDHC_8CLKS_TIMEOUT_US,
 		      k_yield())) {
 		LOG_ERR("CTL.CLK8OEN timeout");
+
+		/* Recover H/W */
+		numaker_sdhc_reset(dev, true);
 		return -ETIMEDOUT;
 	}
 
@@ -434,6 +437,9 @@ static int numaker_sdhc_request_command(const struct device *dev, struct sdhc_co
 		LOG_ERR("Command/response timeout");
 		NUMAKER_SDHC_LOG_REGS_DBG(base);
 		NUMAKER_SDHC_LOG_COMMAND_ERR(sd_cmd);
+
+		/* Recover H/W */
+		numaker_sdhc_reset(dev, true);
 		return -ETIMEDOUT;
 	}
 
@@ -575,6 +581,8 @@ static int numaker_sdhc_request_data(const struct device *dev, struct sdhc_comma
 				NUMAKER_SDHC_LOG_COMMAND_ERR(sd_cmd);
 			}
 
+			/* Recover H/W */
+			numaker_sdhc_reset(dev, true);
 			rc = -ETIMEDOUT;
 			break;
 		}
