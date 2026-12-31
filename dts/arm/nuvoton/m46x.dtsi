@@ -228,6 +228,36 @@
 			status = "disabled";
 		};
 
+		sdhc0: sdh@4000d000 {
+			compatible = "nuvoton,numaker-sdhc";
+			reg = <0x4000d000 0x1000>;
+			interrupts = <64 0>;
+			resets = <&rst NUMAKER_SDH0_RST>;
+			clocks = <&pcc NUMAKER_SDH0_MODULE NUMAKER_CLK_CLKSEL0_SDH0SEL_HIRC
+				  NUMAKER_CLK_CLKDIV0_SDH0(30)>,
+				 <&pcc NUMAKER_SDH0_MODULE NUMAKER_CLK_CLKSEL0_SDH0SEL_HCLK
+				  NUMAKER_CLK_CLKDIV0_SDH0(4)>;
+			clock-names = "initial", "default";
+			min-bus-freq = <DT_FREQ_K(50)>;
+			max-bus-freq = <DT_FREQ_M(50)>;
+			status = "disabled";
+		};
+
+		sdhc1: sdh@4000e000 {
+			compatible = "nuvoton,numaker-sdhc";
+			reg = <0x4000e000 0x1000>;
+			interrupts = <90 0>;
+			resets = <&rst NUMAKER_SDH1_RST>;
+			clocks = <&pcc NUMAKER_SDH1_MODULE NUMAKER_CLK_CLKSEL0_SDH1SEL_HIRC
+				  NUMAKER_CLK_CLKDIV3_SDH1(30)>,
+				 <&pcc NUMAKER_SDH1_MODULE NUMAKER_CLK_CLKSEL0_SDH1SEL_HCLK
+				  NUMAKER_CLK_CLKDIV3_SDH1(4)>;
+			clock-names = "initial", "default";
+			min-bus-freq = <DT_FREQ_K(50)>;
+			max-bus-freq = <DT_FREQ_M(50)>;
+			status = "disabled";
+		};
+
 		canfd0: canfd@40020000 {
 			compatible = "nuvoton,numaker-canfd";
 			reg = <0x40020000 0x200>, <0x40020200 0x1800>;
